@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои задачи</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Мои задачи</h1>
+
+  <form id="todoForm" class="todo-form">
+    <input
+      type="text"
+      id="todoInput"
+      placeholder="Что нужно сделать?"
+      autocomplete="off"
+    >
+    <button type="submit">Добавить</button>
+  </form>
+
+  <ul id="todoList" class="todo-list"></ul>
+
+  <p id="emptyMessage" class="empty-message">Пока задач нет. Добавьте первую 👆</p>
+
+  <script src="script.js"></script>
+</body>
+</html>
