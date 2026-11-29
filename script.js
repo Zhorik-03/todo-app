@@ -6,6 +6,7 @@ const form = document.getElementById('todoForm');
 const input = document.getElementById('todoInput');
 const list = document.getElementById('todoList');
 const emptyMessage = document.getElementById('emptyMessage');
+const clearBtn = document.getElementById('clearAllBtn');
 
 // === 3. Функция отрисовки ===
 function render() {
@@ -71,6 +72,12 @@ function deleteTodo(id) {
   saveTodos(); // <-- ДОБАВЛЕНО
 }
 
+function clearAllTodos() {
+  todos = [];
+  render();
+  saveTodos();
+}
+
 // === 5. Обработчик отправки формы ===
 form.addEventListener('submit', function (event) {
   event.preventDefault();
@@ -79,6 +86,12 @@ form.addEventListener('submit', function (event) {
   addTodo(text);
   input.value = '';
   input.focus();
+});
+
+clearBtn.addEventListener('click', function () {
+  if (todos.length === 0) return;
+  if (!confirm('Удалить все задачи?')) return;
+  clearAllTodos();
 });
 
 // === 6. Сохранение в localStorage ===
